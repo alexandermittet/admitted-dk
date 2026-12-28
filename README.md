@@ -1,98 +1,52 @@
-# Admitted DK
+# admitted.dk (source)
 
-A modern React web application built with Vite, Relume UI components, and Tailwind CSS.
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v18 or higher)
-- npm or yarn
-
-### Installation
-
-1. Install dependencies:
-```bash
-npm install
-```
-
-### Development
-
-Run the development server:
-```bash
-npm run dev
-```
-
-The app will be available at `http://localhost:5173`
-
-### Build
-
-Build for production:
-```bash
-npm run build
-```
-
-The production build will be in the `dist` directory.
-
-### Preview Production Build
-
-Preview the production build locally:
-```bash
-npm run preview
-```
-
-## Deployment
-
-This app is configured for deployment on various platforms:
-
-### Vercel
-
-1. Push your code to GitHub/GitLab/Bitbucket
-2. Import the project in Vercel
-3. Vercel will automatically detect the Vite configuration
-4. The `vercel.json` file handles SPA routing
-
-### Netlify
-
-1. Push your code to GitHub/GitLab/Bitbucket
-2. Import the project in Netlify
-3. Set build command: `npm run build`
-4. Set publish directory: `dist`
-5. The `netlify.toml` file handles SPA routing
-
-### Other Platforms
-
-For other platforms, ensure that:
-- Build command: `npm run build`
-- Output directory: `dist`
-- All routes redirect to `index.html` (for client-side routing)
-
-## Project Structure
-
-```
-├── home/           # Home page components
-├── portfolio/      # Portfolio page components
-├── contact/        # Contact page components
-├── src/            # Application entry point
-│   ├── App.jsx     # Main app component with routing
-│   ├── main.jsx    # React entry point
-│   └── index.css   # Global styles
-├── public/         # Static assets
-└── dist/           # Production build output
-```
-
-## Technologies
-
-- **React 18** - UI library
-- **Vite** - Build tool and dev server
-- **React Router** - Client-side routing
-- **Relume UI** - Component library
-- **Tailwind CSS** - Utility-first CSS framework
-- **Framer Motion** - Animation library
-- **React Icons** - Icon library
+Single-page app behind [admitted.dk](https://admitted.dk). Portfolio, two CV pages, and a set of hand-written ML explainers.
 
 ## Routes
 
-- `/` - Home page
-- `/portfolio` - Portfolio page
-- `/contact` - Contact page
+| Route | Content |
+|---|---|
+| `/` | Portfolio: bachelor's thesis, TrafficPulse and the products I run. |
+| `/ml` | Interactive explainers, one static HTML file per post. |
+| `/cv`, `/cv-eng` | Danish and English CV with a language switch. |
+
+## The explainers
+
+Self-contained pages in `public/ml/` with custom SVG figures and no build step per post.
+
+- L1 vs L2 vs no regularization
+- Optimizers: SGD, Momentum, Nesterov, RMSProp, Adam, Prodigy
+- Why a neural network layer needs a nonlinearity
+- tanh, sigmoid, ReLU and SiLU compared by their derivatives
+
+## Products linked from the portfolio
+
+[Catscribe](https://catscribe.admitted.dk): audio transcription. [Catlog](https://catlog.admitted.dk): meeting transcription and summaries. [SpecSeek](https://specseek.admitted.dk): semantic search over spec-heavy catalogs. All three are built and run by me.
+
+## Stack
+
+React 18, Vite, Tailwind CSS, React Router, Framer Motion, Relume UI components. Vercel and Netlify configs are included and both rewrite all routes to `index.html`.
+
+## Commands
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # output in dist/
+npm run preview
+```
+
+## Layout
+
+```
+src/admitteddk/   home, portfolio, contact pages, shared components
+src/              entry, routing, theme, link config
+public/ml/        explainers
+public/cv/, public/cv-eng/   CV pages
+scripts/          image compression, favicons, background removal
+CLAUDE.md         notes for working on the site with Claude Code
+```
+
+## Tooling note
+
+I use Claude Code day to day. `CLAUDE.md` holds the notes I keep for it.
